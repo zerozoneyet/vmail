@@ -1,0 +1,26 @@
+import { createContext, useContext } from 'react';
+
+// 定义配置的类型
+export interface AppConfig {
+  emailDomain: string[]; // 修改为字符串数组
+  turnstileKey: string;
+  turnstileEnabled: boolean;
+  sitePasswordEnabled: boolean;
+  apiRateLimitPerMinute: number;
+  // feat: 添加 cookiesSecret 到配置中，以便前端加密时使用
+  cookiesSecret: string;
+  // feat: 控制是否展示推广弹框和常驻链接
+  showAff: boolean;
+}
+
+// 创建 React Context
+export const ConfigContext = createContext<AppConfig | null>(null);
+
+// 创建一个自定义 Hook 以方便地使用配置
+export const useConfig = () => {
+  const context = useContext(ConfigContext);
+  if (!context) {
+    throw new Error('useConfig 必须在 ConfigProvider 内部使用');
+  }
+  return context;
+};
